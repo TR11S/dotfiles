@@ -159,6 +159,14 @@ cfg() {
   $g add -A && $g commit -qm "$msg" && $g push -q && echo "pushed: $msg"
 }
 
+open() {
+  if [ "$#" -eq 0 ]; then
+    echo "Usage: open <command> [args...]" >&2
+    return 1
+  fi
+  setsid "$@" >/dev/null 2>&1 < /dev/null &
+}
+
 # get: fuzzy-pick packages from pacman repos, AUR (when a query is given) and Flathub.
 # TAB multi-selects, ENTER installs each with the right tool.  Usage: get [query]
 get() {

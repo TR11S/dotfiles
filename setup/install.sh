@@ -27,6 +27,7 @@
 # Each chosen step runs twice. Plan mode: only the CHECKs/LIST_FNs run and every unmet one
 # prints its description — that's the summary. Apply mode (after your y): the FIXes run
 # for whatever is still unmet, in order. So CHECKs and LIST_FNs must be read-only.
+[ -n "${BASH_VERSION:-}" ] || { echo "Needs bash: install it, then run: bash install.sh"; exit 1; }
 set -euo pipefail
 [[ $EUID -ne 0 ]] || { echo "Run as your normal user (the script uses sudo)."; exit 1; }
 
@@ -36,7 +37,7 @@ TIMEZONE=Europe/Berlin
 LOCALE=en_US.UTF-8
 KEYMAP=de
 # System units enabled at boot (nothing is started now: reboot after).
-SERVICES=(NetworkManager nftables systemd-timesyncd earlyoom tlp tlp-pd greetd
+SERVICES=(NetworkManager bluetooth nftables systemd-timesyncd earlyoom tlp tlp-pd greetd
           fstrim.timer snapper-timeline.timer snapper-cleanup.timer)
 # --diff ignores these enabled units (pulled in automatically by NetworkManager)
 UNITS_IGNORE=(NetworkManager-dispatcher.service NetworkManager-wait-online.service)

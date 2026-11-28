@@ -3,6 +3,7 @@
 base-devel git man-db pacman-contrib openssh python flatpak
 btrfs-progs snapper zram-generator earlyoom
 networkmanager wireless-regdb nftables tlp tlp-rdw tlp-pd   # tlp-pd: powerprofilesctl in fuzzel-settings
+bluez bluez-utils                                           # daemon + bluetoothctl (fuzzel-settings)
 # Desktop: compositor, bar, session, tools called from mango/fuzzel-settings
 mangowm-git mangobar-git greetd greetd-tuigreet swayidle swaylock
 xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs
