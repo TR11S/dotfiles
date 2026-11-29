@@ -7,7 +7,7 @@ bluez bluez-utils                                           # daemon + bluetooth
 # Desktop: compositor, bar, session, tools called from mango/fuzzel-settings
 mangowm-git mangobar-git greetd greetd-tuigreet swayidle swaylock
 xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs
-foot fuzzel mako libnotify systembus-notify awww wallust swayimg
+foot fuzzel mako libnotify systembus-notify awww wallust swayimg zathura zathura-pdf-poppler
 grim slurp wl-clipboard brightnessctl wlsunset
 pipewire pipewire-alsa pipewire-pulse wireplumber libpulse rtkit
 adw-gtk-theme noto-fonts ttf-dejavu ttf-nerd-fonts-symbols-mono ttf-terminus-nerd terminus-font

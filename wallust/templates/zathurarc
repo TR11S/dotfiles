@@ -1,0 +1,49 @@
+# wallust template -> ~/.config/zathura/colors
+# Generated on every wallpaper change; edit the template, not the output.
+# Colors are #RRGGBB, translucent highlights are rgba(r,g,b,a).
+#
+# Mapping (dark16 palette):
+#   background    wallpaper background
+#   text          foreground
+#   selection     color0 -- subtle lift off the background
+#   groups        color8 -- muted
+#   search hit    color4 -- same accent as the fuzzel border
+#   active hit    color6 -- warm accent
+#   error/warn bg color9 / color3
+
+set default-bg "{{background}}"
+set default-fg "{{foreground}}"
+
+set statusbar-bg "{{background}}"
+set statusbar-fg "{{foreground}}"
+set inputbar-bg "{{background}}"
+set inputbar-fg "{{foreground}}"
+
+set completion-bg "{{background}}"
+set completion-fg "{{foreground}}"
+set completion-group-bg "{{background}}"
+set completion-group-fg "{{color8}}"
+set completion-highlight-bg "{{color0}}"
+set completion-highlight-fg "{{foreground}}"
+
+set notification-bg "{{background}}"
+set notification-fg "{{foreground}}"
+set notification-error-bg "{{color9}}"
+set notification-error-fg "{{foreground}}"
+set notification-warning-bg "{{color3}}"
+set notification-warning-fg "{{foreground}}"
+
+set index-bg "{{background}}"
+set index-fg "{{foreground}}"
+set index-active-bg "{{color0}}"
+set index-active-fg "{{foreground}}"
+
+set render-loading-bg "{{background}}"
+set render-loading-fg "{{foreground}}"
+
+set highlight-color "rgba({{color4 | rgb}},0.5)"
+set highlight-active-color "rgba({{color6 | rgb}},0.5)"
+set highlight-fg "{{foreground}}"
+
+set recolor-lightcolor "{{background}}"
+set recolor-darkcolor "{{foreground}}"

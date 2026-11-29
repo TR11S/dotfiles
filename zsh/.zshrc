@@ -83,12 +83,11 @@ bindkey '^I' _tab_accept_or_complete
 bindkey '^[[Z' reverse-menu-complete           # Shift+Tab: previous menu entry
 
 # --- Prompt: ~/dir (git-branch) [last-exit-code] > ---------------------------
-autoload -Uz vcs_info add-zsh-hook
-add-zsh-hook precmd vcs_info
-zstyle ':vcs_info:*' enable git
-zstyle ':vcs_info:git:*' formats ' %F{magenta}(%b)%f'
+autoload -Uz add-zsh-hook
+_branch() { psvar=("$(git branch --show-current 2>/dev/null)") }	# empty outside a repo
+add-zsh-hook precmd _branch
 setopt PROMPT_SUBST
-PROMPT='%F{blue}%~%f${vcs_info_msg_0_} %(?..%F{red}[%?]%f )> '
+PROMPT='%F{blue}%~%f%(1V. %F{magenta}(%v%)%f.) %(?..%F{red}[%?]%f )> '
 
 # Right prompt: how long the last command took (only if >= 3s)
 zmodload zsh/datetime

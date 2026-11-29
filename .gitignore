@@ -11,6 +11,7 @@
 !/mako/
 !/swaylock/
 !/swayimg/
+!/zathura/
 !/wallust/
 !/zsh/
 !/micro/
@@ -29,6 +30,7 @@
 /swayimg/colors.lua
 /gtk-3.0/colors.css
 /swaylock/config
+/zathura/colors
 
 # state
 /micro/backups/
