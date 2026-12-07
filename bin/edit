@@ -12,7 +12,7 @@
 hist=${XDG_STATE_HOME:-$HOME/.local/state}/edit_history
 # Where to look: whole trees in `roots`, only the top-level files of `shallow`
 # (so ~/.zshenv and fresh downloads are found, but not unpacked archives or app data).
-roots=(Documents Projects Desktop .config .local/bin bin scripts src)
+roots=(Documents Projects Desktop .config .local/bin bin scripts)
 shallow=(. Downloads)
 skip=(.git node_modules __pycache__ .venv .mypy_cache .pytest_cache .ruff_cache target dist build mozilla discord
       .secrets)
