@@ -1,0 +1,11 @@
+/* wallcolors template -> ~/.config/mango/mangobar/colors.css
+ * Included from style.css via: @import "colors.css"; */
+
+@define-color bar-bg        {{background}};
+@define-color fg            {{foreground}};
+@define-color fg-dim        {{muted}};
+@define-color accent        {{accent}};
+@define-color urgent        {{urgent}};
+@define-color menu-bg       {{background}};
+@define-color menu-hover-bg {{accent}};
+@define-color menu-hover-fg {{background}};

@@ -1,5 +1,6 @@
+@import url("/usr/share/themes/adw-gtk3-dark/gtk-3.0/gtk.css");
 /* wallust template -> ~/.config/gtk-3.0/colors.css
- * Imported by the "wallust" GTK3 theme (~/.local/share/themes/wallust).
+ * Imported by the "wallcolors" GTK3 theme (~/.local/share/themes/wallcolors).
  * Names are the libadwaita ones adw-gtk3 reads.
  *
  * Only bg, fg and one accent come from the wallpaper; every surface and

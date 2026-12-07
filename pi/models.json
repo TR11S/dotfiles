@@ -1,0 +1,46 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "openrouter": {
+      "models": [
+        {
+          "id": "@preset/cheapseek",
+          "name": "cheapseek (DeepSeek V4.1 Flash)",
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 16384,
+          "cost": {
+            "input": 0.036,
+            "output": 0.5,
+            "cacheRead": 0.01,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    },
+    "local-llama": {
+      "name": "Local llama.cpp",
+      "baseUrl": "http://127.0.0.1:8081/v1",
+      "api": "openai-completions",
+      "apiKey": "none",
+      "models": [
+        {
+          "id": "Qwen3.5-4B",
+          "name": "Qwen3.5-4B (local)",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 8192,
+          "maxTokens": 4096,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    }
+  }
+}

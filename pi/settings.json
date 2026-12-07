@@ -1,0 +1,34 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "defaultProvider": "openrouter",
+  "defaultModel": "@preset/cheapseek",
+  "defaultTools": [
+    "read",
+    "bash",
+    "edit",
+    "write"
+  ],
+  "extensions": [
+    "~/.config/pi/extensions/roles.ts",
+    "~/.config/pi/extensions/delegate.ts",
+    "~/.config/pi/extensions/web.ts",
+    "~/.config/pi/extensions/ctx.ts",
+    "~/.config/pi/extensions/header.ts"
+  ],
+  "prompts": [
+    "~/.config/pi/prompts"
+  ],
+  "skills": [
+    "~/.config/pi/skills"
+  ],
+  "packages": [],
+  "codemode": {
+    "inlineBudget": 800
+  },
+  "quietStartup": true,
+  "lastChangelogVersion": "1.8.0",
+  "hideThinkingBlock": true,
+  "compaction": {
+    "enabled": false
+  }
+}

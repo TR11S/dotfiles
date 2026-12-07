@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# tok — wc for LLM tokens: ~chars/3 for English text (token approximation for most LLMs, actual count varies between 2.8-3.5)
+#   tok FILE...   count per file (+ total)      cmd | tok   count stdin
+if (($#)); then
+  wc -m "$@" | awk '{ $1 = int($1 / 3 + .5) } 1'
+else
+  wc -m | awk '{ print int($1 / 3 + .5) }'
+fi

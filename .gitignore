@@ -12,6 +12,7 @@
 !/swaylock/
 !/swayimg/
 !/zathura/
+!/wallcolors/
 !/wallust/
 !/zsh/
 !/micro/
@@ -20,9 +21,10 @@
 !/gtk-3.0/
 !/gtk-4.0/
 !/setup/
+!/pi/
 !/mimeapps.list
 
-# wallust-generated (regenerated from wallpaper)
+# wallcolors-generated (regenerated from wallpaper)
 /foot/colors.ini
 /fuzzel/colors.ini
 /mako/colors

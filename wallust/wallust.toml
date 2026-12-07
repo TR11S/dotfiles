@@ -19,6 +19,8 @@ mangobar = 'pkill -x mangobar; sleep 0.1; setsid -f mangobar -c ~/.config/mango/
 # mako only rereads its config on reload
 mako = 'makoctl reload'
 # GTK3 reloads its theme only when the name changes: bounce it so open apps pick up new colors
-gtk3 = 'gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark; sleep 0.2; gsettings set org.gnome.desktop.interface gtk-theme wallust'
+gtk3 = 'gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark; sleep 0.2; gsettings set org.gnome.desktop.interface gtk-theme wallcolors'
+# file dialogs of X11 apps (PureRef, Photocraft) never reload their theme: restart the portal (closes open dialogs)
+portal = 'systemctl --user try-restart xdg-desktop-portal-gtk'
 # open zathura windows reload their config over D-Bus
 zathura = 'busctl --user list --no-legend | awk "/^org\.pwmt\.zathura\.PID/ {print \$1}" | xargs -rI{} busctl --user call {} /org/pwmt/zathura org.pwmt.zathura SourceConfig'

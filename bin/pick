@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# pick CMD [ARGS...] -- DIR    e.g. pick rm -- .   |   pick mv -t ~/Pics -- ~/Downloads
+# Previews each file in DIR, asks y/n, runs CMD ARGS FILE on yes. q quits.
+args=()
+while [ $# -gt 0 ] && [ "$1" != -- ]; do args+=("$1"); shift; done
+dir=${2:-.}
+[ ${#args[@]} -gt 0 ] || { echo "usage: pick CMD [ARGS...] -- DIR" >&2; exit 1; }
+
+for f in "$dir"/*; do
+  [ -f "$f" ] || continue
+  clear
+  ls -lh "$f"
+  case $(file -b --mime-type "$f") in
+    image/*) chafa -s 80x24 "$f" ;;
+    text/*)  bat --color=always --style=plain --line-range=:20 "$f" ;;
+    *)       file -b "$f" ;;
+  esac
+  printf '\n%s %s [y/n/q] ' "${args[*]}" "$f"
+  read -rn1 a; echo
+  case $a in
+    y) "${args[@]}" "$f" ;;
+    q) break ;;
+  esac
+done

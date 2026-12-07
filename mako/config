@@ -1,6 +1,6 @@
-# ~/.config/mako/config — colors come from the wallpaper via wallust
-# The color settings live in colors (generated from the wallust template
-# ~/.config/wallust/templates/mako). Flat and square to match fuzzel/mangobar.
+# ~/.config/mako/config — colors come from the wallpaper via wallcolors
+# The color settings live in colors (generated from the wallcolors template
+# ~/.config/wallcolors/templates/mako). Flat and square to match fuzzel/mangobar.
 
 font=Terminess Nerd Font 12
 width=360

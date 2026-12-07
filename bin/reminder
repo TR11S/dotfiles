@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# reminder — desktop reminders as systemd user timers (Persistent=true: they survive
+# reboots and fire at the next boot if the time was missed).
+#   reminder "2 weeks" "organize notes"     <when> is anything `date -d` accepts
+#   reminder "2026-12-24 18:00" "call mum"
+#   reminder -l                              list pending
+#   reminder -r ID                           remove one
+set -euo pipefail
+dir=~/.config/systemd/user
+desc() { systemctl --user show -p Description --value "reminder-$1.service" 2>/dev/null; }
+
+case "${1:-}" in
+  -l)
+    for t in "$dir"/reminder-*.timer; do
+      [[ -e $t ]] || { echo "no reminders"; exit 0; }
+      id=${t##*/reminder-}; id=${id%.timer}
+      printf '%s  %s  %s\n' "$id" "$(sed -n 's/^OnCalendar=//p' "$t")" "$(desc "$id")"
+    done ;;
+  -r|--fire)
+    id=${2:?id}
+    [[ $1 == --fire ]] && notify-send -u critical -a reminder "Reminder" "$(desc "$id")"
+    systemctl --user disable --now "reminder-$id.timer" 2>/dev/null || true
+    rm -f "$dir/reminder-$id.timer" "$dir/reminder-$id.service"
+    systemctl --user daemon-reload ;;
+  ""|-h|--help)
+    sed -n '2,7s/^# \?//p' "$0" ;;
+  *)
+    at=$(date -d "$1" '+%Y-%m-%d %H:%M:%S') || exit 1
+    (( $(date -d "$at" +%s) > $(date +%s) )) || { echo "reminder: $at is in the past" >&2; exit 1; }
+    msg=${2:?message}; id=$(date +%s%N | cut -c1-13)
+    mkdir -p "$dir"
+    printf '[Unit]\nDescription=%s\n[Service]\nType=oneshot\nExecStart=%%h/.local/bin/reminder --fire %s\n' \
+      "${msg//%/%%}" "$id" > "$dir/reminder-$id.service"
+    printf '[Timer]\nOnCalendar=%s\nPersistent=true\n[Install]\nWantedBy=timers.target\n' \
+      "$at" > "$dir/reminder-$id.timer"
+    systemctl --user daemon-reload
+    systemctl --user enable --now -q "reminder-$id.timer"
+    echo "reminder $id set for $at: $msg" ;;
+esac

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# ask: quick terminal questions via OpenRouter.  Usage: ask "how do I ..."
+# ask: Ask AI questions via Openrouter.  Usage: ask "how do I ..."
 # Setup: ask --help
 import json, os, sys, urllib.error, urllib.request
 

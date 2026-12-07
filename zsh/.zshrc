@@ -139,7 +139,7 @@ add-zsh-hook chpwd _osc7; _osc7
 alias e='edit'
 
 
-function y() { # yazi (with cd on quit)
+y() { # yazi (with cd on quit)
 	local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
 	command yazi "$@" --cwd-file="$tmp"
 	IFS= read -r -d '' cwd < "$tmp"
@@ -172,7 +172,7 @@ get() {
   local picks cache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/flathub.tsv"
   # Flathub list is slow (~2.5s): cache it and rebuild when older than a day
   if [[ ! -s $cache || -n $(find $cache -mmin +1440) ]]; then
-    flatpak remote-ls flathub --app --columns=application,name,description 2>/dev/null \
+    flatpak remote-ls --system flathub --app --columns=application,name,description 2>/dev/null \
       | awk -F'\t' '$1 !~ /\.(BaseApp|Platform|Sdk)/ {printf "flatpak\t%s\t%s - %s\n", $1, $2, $3}' >| $cache
   fi
   # Source tags are padded to equal width (7) so they can't skew the begin tiebreak;

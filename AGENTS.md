@@ -18,20 +18,20 @@
 - `fuzzel-settings` — central menu for wifi, bluetooth, sound, brightness, appearance, wallpaper, night light, time, power.
 - Screenshots: grim/slurp
 - clipboard: wl-clipboard
-- Wallpaper: `awww` daemon; `wallust` regenerates colors from the wallpaper. don't hand-edit colors.
+- Wallpaper: `awww` daemon; `wallcolors` (`bin/wallcolors`, templates in `wallcolors/templates`) regenerates colors from the wallpaper; `wallcolors --preview IMG` to inspect. don't hand-edit colors.
 - Screenlock + idle: Swaylock + Swayidle
 - Notification daemon: mako + libnotify
 - OOM: earlyoom (`/etc/default/earlyoom`); systemd-oomd disabled
 
 ## Local LLM
-- llama.cpp servers as user units (start on demand): llama-qwen35 (:8081), llama-minicpm (:8080), llama-lfm3 (:8082); models under `~/models/llama.cpp`; launch scripts in `~/.local/bin/{qwen35,minicpm,lfm3}{,-server}`.
+- llama.cpp servers as user units (start on demand): llama-qwen35 (:8081), llama-minicpm (:8080), llama-lfm3 (:8082), llama-gemma4 (8083); models under `~/models/llama.cpp`; launch scripts in `~/.local/bin/{qwen35,minicpm,lfm3,gemma4}{,-server}`.
 
 ## Checks
 -  mango: `mango -p`; foot: `foot --check-config` (if asked to verify).
 - After config changes: reload mango with `SUPER+SHIFT+r`
 
 ## Repo
-- `~/.config` is a git repo with an allowlist `.gitignore` (add new dirs there explicitly). wallust outputs are not tracked.
+- `~/.config` is a git repo with an allowlist `.gitignore` (add new dirs there explicitly). wallcolors outputs are not tracked.
 - `bin/` holds tracked scripts, symlinked into `~/.local/bin`.
 
 ## Setup (/setup)

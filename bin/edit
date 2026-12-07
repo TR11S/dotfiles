@@ -12,14 +12,15 @@
 hist=${XDG_STATE_HOME:-$HOME/.local/state}/edit_history
 # Where to look: whole trees in `roots`, only the top-level files of `shallow`
 # (so ~/.zshenv and fresh downloads are found, but not unpacked archives or app data).
-roots=(Documents Projects Desktop .config .local/bin bin scripts src code dev repos)
+roots=(Documents Projects Desktop .config .local/bin bin scripts src)
 shallow=(. Downloads)
 skip=(.git node_modules __pycache__ .venv .mypy_cache .pytest_cache .ruff_cache target dist build mozilla discord
       .secrets)
 
-# Editors: Markdown uses md_editor if installed, everything else $EDITOR (or micro)
+# Editors: correct app is chosen by filetype
 editor=${EDITOR:-micro}
 md_editor=edamame
+csv_editor=csvlens
 (( $+commands[$md_editor] )) || md_editor=$editor
 
 # Debian/Ubuntu install fd and bat as fdfind and batcat
@@ -30,6 +31,7 @@ open() {  # remember the file, then open it in the right editor
   mkdir -p ${hist:h}; print -r -- ${1:a} >> $hist
   case ${1:l} in
     *.md) exec $md_editor "$1" ;;
+    *.csv) exec $csv_editor "$1" ;;
     *)    exec $editor "$1" ;;
   esac
 }

@@ -1,6 +1,6 @@
 # dotfiles
 
-`~/.config` for Arch Linux + MangoWM (Wayland): foot, fuzzel, mangobar, mako, swaylock, micro, zsh. Colors come from the wallpaper via wallust.
+`~/.config` for Arch Linux + MangoWM (Wayland): foot, fuzzel, mangobar, mako, swaylock, micro, zsh. Colors come from the wallpaper via wallcolors.
 
 ## Restore
 

@@ -1,0 +1,15 @@
+# wallcolors template -> ~/.config/mako/colors
+# Included from ~/.config/mako/config via: include=~/.config/mako/colors
+# Colors are #RRGGBBAA.
+
+background-color={{background}}ff
+text-color={{foreground}}ff
+border-color={{accent}}ff
+progress-color=over {{surface}}ff
+
+[urgency=low]
+border-color={{muted}}ff
+text-color={{muted}}ff
+
+[urgency=high]
+border-color={{urgent}}ff

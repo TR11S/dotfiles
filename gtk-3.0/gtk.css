@@ -1,5 +1,5 @@
-/* GTK3 structure (Thunar etc.). Colors come from the "wallust" theme
- * (~/.local/share/themes/wallust -> ~/.config/gtk-3.0/colors.css), so only
+/* GTK3 structure (Thunar etc.). Colors come from the "wallcolors" theme
+ * (~/.local/share/themes/wallcolors -> ~/.config/gtk-3.0/colors.css), so only
  * named colors are used here: @bg @fg @accent @surface @raised
  * @border_color @dim_fg @hover_bg @select_bg.
  * Look: one flat surface, 1px hairlines, square corners, accent used sparingly.
@@ -8,6 +8,12 @@
 * {
   border-radius: 0;
   -gtk-outline-radius: 0;
+}
+
+/* ── window frame: no shadow margin (mango blurs it into a border) ── */
+decoration {
+  box-shadow: none;
+  margin: 0;
 }
 
 /* ── buttons: flat until hovered ─────────────────────────────── */

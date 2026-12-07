@@ -15,7 +15,7 @@
 #   New config dir ... allow it in ~/.config/.gitignore — it comes with the repo
 #   Anything else .... one `ensure` line in the matching step_* function (see below),
 #                      e.g. a gsettings key (example in step_dotfiles)
-#   New desktop/WM ... edit the Desktop part of <distro>/packages.txt; drop step_theme if you drop wallust
+#   New desktop/WM ... edit the Desktop part of <distro>/packages.txt; drop step_theme if you drop wallcolors
 #   New step ......... write step_foo(), add foo to STEPS and DESC at the bottom
 #   Not sure? ........ run ./install.sh --diff after changing your system
 # Removing a name from a list never uninstalls anything; it just stops installing it.
@@ -126,30 +126,37 @@ step_dotfiles() {
          '[[ -f ~/.config/user-dirs.dirs ]]'     'xdg-user-dirs-update'
   ensure "ssh-agent as a user socket (zshrc points SSH_AUTH_SOCK at it)" \
          'systemctl --user is-enabled -q ssh-agent.socket'  'systemctl --user enable -q ssh-agent.socket'
+  ensure "install pi (agent harness; config in ~/.config/pi)" \
+         '[[ -x ~/.pi/agent/bin/pi ]]'           'curl -fsSL https://pi.dev/install.sh | sh'
+  ensure "pi: link settings.json + models.json + SYSTEM.md from ~/.config/pi" \
+         '[[ -L ~/.pi/agent/settings.json && -L ~/.pi/agent/models.json && -L ~/.pi/agent/SYSTEM.md ]]' \
+         'mkdir -p ~/.pi/agent && for f in settings models; do ln -sfn ~/.config/pi/$f.json ~/.pi/agent/$f.json; done && ln -sfn ~/.config/pi/SYSTEM.md ~/.pi/agent/SYSTEM.md'
+  ensure "create ~/notes (pi assistant memory + research reports)" \
+         '[[ -f ~/notes/MEMORY.md ]]'            'mkdir -p ~/notes/research && echo "# Memory index" > ~/notes/MEMORY.md'
 }
 
-# ── theme: wallust colors + matching GTK3 theme ──────────────────────────────
-# Everything wallust-specific lives here. Switching to a desktop that does its own
+# ── theme: wallcolors colors + matching GTK3 theme ───────────────────────────
+# Everything color-specific lives here. Switching to a desktop that does its own
 # theming? Delete this block and "theme" from STEPS/DESC at the bottom.
 WALLPAPER_DIR=~/Pictures/Wallpapers
-GTK_THEME=~/.local/share/themes/wallust/gtk-3.0/gtk.css
-gtk_css() {  # "wallust" GTK3 theme = adw-gtk3-dark + wallust colors (wallust's gtk3 hook reloads it)
-  printf '@import url("/usr/share/themes/adw-gtk3-dark/gtk-3.0/gtk.css");\n@import url("%s/.config/gtk-3.0/colors.css");\n' "$HOME"
+GTK_THEME=~/.local/share/themes/wallcolors/gtk-3.0/gtk.css
+gtk_css() {  # "wallcolors" GTK3 theme: colors.css imports adw-gtk3(-dark) itself, so light/dark follows the wallpaper
+  printf '@import url("%s/.config/gtk-3.0/colors.css");\n' "$HOME"
 }
-first_colors() {  # wallust outputs are untracked: generate them once from the first wallpaper
+first_colors() {  # wallcolors outputs are untracked: generate them once from the first wallpaper
   mkdir -p "$WALLPAPER_DIR"
   local wp; wp=$(find -L "$WALLPAPER_DIR" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | head -n1)
-  if [[ -n $wp ]] && command -v wallust >/dev/null; then wallust run "$wp"
+  if [[ -n $wp ]]; then ~/.config/bin/wallcolors "$wp"
   else note "No colors yet: put a wallpaper in $WALLPAPER_DIR, then pick it in fuzzel-settings."; fi
 }
 
 step_theme() {
-  ensure "GTK3 theme 'wallust' in ~/.local/share/themes" \
+  ensure "GTK3 theme 'wallcolors' in ~/.local/share/themes" \
          'gtk_css | cmp -s - "$GTK_THEME"'       'mkdir -p "${GTK_THEME%/*}"; gtk_css > "$GTK_THEME"'
-  ensure "use it: gsettings gtk-theme wallust" \
-         'gsettings get org.gnome.desktop.interface gtk-theme | grep -q wallust' \
-         'gsettings set org.gnome.desktop.interface gtk-theme wallust'
-  ensure "generate wallust colors from the first image in $WALLPAPER_DIR" \
+  ensure "use it: gsettings gtk-theme wallcolors" \
+         'gsettings get org.gnome.desktop.interface gtk-theme | grep -q wallcolors' \
+         'gsettings set org.gnome.desktop.interface gtk-theme wallcolors'
+  ensure "generate colors from the first image in $WALLPAPER_DIR" \
          '[[ -f ~/.config/foot/colors.ini ]]'    'first_colors'
 }
 
@@ -199,6 +206,8 @@ step_system() {
   ensure "timezone: $TIMEZONE" \
          '[[ $(timedatectl show -p Timezone --value) == "$TIMEZONE" ]]'  'sudo timedatectl set-timezone "$TIMEZONE"'
   ensure_each "enable at boot" units_todo units_enable
+  ensure "add $USER to the realtime group (low-latency audio)" \
+         'id -nG "$USER" | grep -qw realtime'  'sudo gpasswd -a "$USER" realtime'
   ensure "disable systemd-oomd (earlyoom replaces it)" \
          'oomd_off'  'sudo systemctl disable -q --now systemd-oomd.service systemd-oomd.socket'
   ensure "snapper config for /"     'snapper_ok /     root'  'sudo snapper -c root create-config /'
@@ -242,7 +251,7 @@ declare -A DESC=(
   [distro]="${DISTRO_DESC:-}"
   [packages]="Packages: what the configs need ($DISTRO/packages.txt)"
   [dotfiles]="Dotfiles: ~/.config repo, zsh/bash init, dark mode, XDG dirs"
-  [theme]="Theme: wallust colors + matching GTK3 theme"
+  [theme]="Theme: wallpaper colors (wallcolors) + matching GTK3 theme"
   [scripts]="Scripts: link ~/.config/bin into ~/.local/bin"
   [system]="System: /etc files, locale, timezone, services, snapper"
 )

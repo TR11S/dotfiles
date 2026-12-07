@@ -1,0 +1,40 @@
+# wallcolors template -> ~/.config/zathura/colors
+# Generated on every wallpaper change; edit the template, not the output.
+# Colors are #RRGGBB, translucent highlights are rgba(r,g,b,a).
+
+set default-bg "{{background}}"
+set default-fg "{{foreground}}"
+
+set statusbar-bg "{{background}}"
+set statusbar-fg "{{foreground}}"
+set inputbar-bg "{{background}}"
+set inputbar-fg "{{foreground}}"
+
+set completion-bg "{{background}}"
+set completion-fg "{{foreground}}"
+set completion-group-bg "{{background}}"
+set completion-group-fg "{{muted}}"
+set completion-highlight-bg "{{surface}}"
+set completion-highlight-fg "{{foreground}}"
+
+set notification-bg "{{background}}"
+set notification-fg "{{foreground}}"
+set notification-error-bg "{{urgent}}"
+set notification-error-fg "{{background}}"
+set notification-warning-bg "{{color3}}"
+set notification-warning-fg "{{background}}"
+
+set index-bg "{{background}}"
+set index-fg "{{foreground}}"
+set index-active-bg "{{surface}}"
+set index-active-fg "{{foreground}}"
+
+set render-loading-bg "{{background}}"
+set render-loading-fg "{{foreground}}"
+
+set highlight-color "rgba({{accent | rgb}},0.5)"
+set highlight-active-color "rgba({{accent2 | rgb}},0.5)"
+set highlight-fg "{{foreground}}"
+
+set recolor-lightcolor "{{background}}"
+set recolor-darkcolor "{{foreground}}"
