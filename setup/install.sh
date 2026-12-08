@@ -176,6 +176,25 @@ step_scripts() {
   ensure_each "link into ~/.local/bin" links_todo link_scripts
 }
 
+# ── speech: local speech-to-text (transcribe.cpp + Cohere Transcribe 2 Nano) ─
+STT_SRC=~/src/transcribe.cpp STT_TAG=v0.6.0
+STT_MODEL=~/models/transcribe.cpp/cohere-transcribe-2.0-nano-Q8_0.gguf
+STT_URL=https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf/resolve/main/${STT_MODEL##*/}
+build_stt() {  # to update: bump STT_TAG, delete $STT_SRC, re-run
+  [[ -d $STT_SRC ]] || git clone --depth 1 --branch "$STT_TAG" https://github.com/handy-computer/transcribe.cpp "$STT_SRC"
+  cmake -S "$STT_SRC" -B "$STT_SRC/build" -DCMAKE_BUILD_TYPE=Release -DTRANSCRIBE_BUILD_SHARED=OFF
+  cmake --build "$STT_SRC/build" -j4 --target transcribe-cli
+  mkdir -p ~/.local/bin; ln -sfn "$STT_SRC/build/bin/transcribe-cli" ~/.local/bin/transcribe-cli
+}
+get_stt_model() { mkdir -p "${STT_MODEL%/*}"; curl -fL -o "$STT_MODEL.part" "$STT_URL"; mv "$STT_MODEL.part" "$STT_MODEL"; }
+
+step_speech() {
+  ensure "build transcribe.cpp $STT_TAG in $STT_SRC, link transcribe-cli" \
+         '[[ -x ~/.local/bin/transcribe-cli ]]'  'build_stt'
+  ensure "download the speech model (528 MB)" \
+         '[[ -f $STT_MODEL ]]'                   'get_stt_model'
+}
+
 # ── system: /etc files, locale, keyboard, time, services, snapshots ──────────
 etc_todo() {  # overlay files (relative to setup/) that differ from /etc
   local d f
@@ -246,13 +265,14 @@ diff_report() {
 # ════════════════════════════════════════════════════════════════════════════
 # Main: choose → summary → y/n → apply
 # ════════════════════════════════════════════════════════════════════════════
-STEPS=(distro packages dotfiles theme scripts system)   # menu and apply order
+STEPS=(distro packages dotfiles theme scripts speech system)   # menu and apply order
 declare -A DESC=(
   [distro]="${DISTRO_DESC:-}"
   [packages]="Packages: what the configs need ($DISTRO/packages.txt)"
   [dotfiles]="Dotfiles: ~/.config repo, zsh/bash init, dark mode, XDG dirs"
   [theme]="Theme: wallpaper colors (wallcolors) + matching GTK3 theme"
   [scripts]="Scripts: link ~/.config/bin into ~/.local/bin"
+  [speech]="Speech-to-text: transcribe.cpp + model (~/src, ~/models)"
   [system]="System: /etc files, locale, timezone, services, snapper"
 )
 [[ -n $DISTRO ]] || DESC[packages]=          # empty description = step hidden

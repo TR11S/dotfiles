@@ -1,6 +1,6 @@
 ---
 description: Changes pi itself; roles, extensions, prompts, skills, settings in ~/.config/pi
-tools: read, bash, edit, write
+tools: read, bash, edit, write, quiz
 prompt: append
 context: false
 ---

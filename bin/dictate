@@ -1,0 +1,23 @@
+#!/bin/sh
+# dictate — run once to record, again to stop and type the text into the focused window.
+model=~/models/transcribe.cpp/cohere-transcribe-2.0-nano-Q8_0.gguf
+silence=-45dB   # quieter than this is cut (the model invents text on silence); noisy room: -35dB
+wav=$XDG_RUNTIME_DIR/dictate.wav
+cut=$XDG_RUNTIME_DIR/dictate-cut.wav
+
+note() { notify-send -h string:x-canonical-private-synchronous:dictate -t "$1" Dictate "$2"; }
+
+# Already recording? Stop it; the first run carries on below.
+pkill -INT -f "pw-record.*$wav" && exit
+
+note 0 "Recording…"
+timeout -s INT 5m pw-record --rate 16000 --channels 1 "$wav"
+
+note 0 "Transcribing…"
+ffmpeg -loglevel error -y -i "$wav" -af "silenceremove=start_periods=1:start_threshold=$silence:stop_periods=-1:stop_threshold=$silence:stop_duration=0.6:stop_silence=0.4" "$cut"
+text=$(~/.local/bin/transcribe-cli -m "$model" -l en "$cut" 2>/dev/null | sed -n 's/^text: //p')
+rm -f "$wav" "$cut"
+
+[ -n "$text" ] || { note 2000 "Heard nothing"; exit; }
+note 1 "Done"
+wtype -- "$text "

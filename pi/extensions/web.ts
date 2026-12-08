@@ -53,7 +53,7 @@ async function fetchPages(p: { urls: string[]; purpose?: string }, signal?: Abor
 		const meta = [r.published_date, r.author].filter(Boolean).join(" · ");
 		return `# ${r.title ?? r.url}\n${r.final_url ?? r.url}${meta ? `\n${meta}` : ""}\n\n${text}`;
 	});
-	const errors = (body.errors ?? []).map((e: any) => `FAILED ${e.url}: ${e.error}${e.status ? ` (${e.status})` : ""}`);
+	const errors = (body.errors ?? []).map((e: any) => `FAILED ${e.url}: ${e.error}${e.status ? ` (${e.status})` : ""}\nReport this URL as needed from the user.`);
 	return [...pages, ...errors].join("\n\n---\n\n") || "Nothing fetched.";
 }
 

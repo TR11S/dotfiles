@@ -13,7 +13,8 @@
     "~/.config/pi/extensions/delegate.ts",
     "~/.config/pi/extensions/web.ts",
     "~/.config/pi/extensions/ctx.ts",
-    "~/.config/pi/extensions/header.ts"
+    "~/.config/pi/extensions/header.ts",
+    "~/.config/pi/extensions/quiz.ts"
   ],
   "prompts": [
     "~/.config/pi/prompts"
@@ -29,6 +30,8 @@
   "lastChangelogVersion": "1.8.0",
   "hideThinkingBlock": true,
   "compaction": {
-    "enabled": false
-  }
+    "enabled": true,
+    "reserveTokens": 16384
+  },
+  "theme": "system"
 }

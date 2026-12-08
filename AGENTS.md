@@ -16,6 +16,7 @@
 ## Desktop stack
 - `foot` terminal (server mode), `fuzzel` launcher, `mangobar` bar, micro editor.
 - `fuzzel-settings` — central menu for wifi, bluetooth, sound, brightness, appearance, wallpaper, night light, time, power.
+- Voice input: `bin/dictate` (`SUPER+d`), transcribe.cpp (`~/src`) + Cohere Transcribe 2 Nano (`~/models/transcribe.cpp`)
 - Screenshots: grim/slurp
 - clipboard: wl-clipboard
 - Wallpaper: `awww` daemon; `wallcolors` (`bin/wallcolors`, templates in `wallcolors/templates`) regenerates colors from the wallpaper; `wallcolors --preview IMG` to inspect. don't hand-edit colors.

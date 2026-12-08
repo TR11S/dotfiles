@@ -26,11 +26,12 @@ LLMs are next-token prediction systems that interpolate over their given context
 - Config in `~/.config/pi` (README has the details); `~/.pi/agent/{settings,models}.json` and `SYSTEM.md` are symlinks to it. `~/.pi/agent` keeps only runtime state (auth, sessions, install).
 - `SYSTEM.md`: base prompt for every role (replaces pi's own). Roles: `roles/*.md` (frontmatter = tools/skills/model/thinking/delegate, body = role prompt). Workers (`delegate: true`): `web`, `explore` (thinking low).
 - Own extensions, no third-party packages:
-  - `roles.ts`: `/role`, `--role`; applies tools, skills, prompt, model.
+  - `roles.ts`: `/role`, `--role`; applies tools, skills, prompt, model. `tools: "*"` / `skills: "*"` = all (default role uses both).
   - `delegate.ts`: runs a role as a child pi; 5 min timeout; transcripts in `~/.cache/pi-delegate/`.
   - `web.ts`: web_search / web_fetch (TinyFish).
-  - `ctx.ts`: replaces auto-compaction (`compaction.enabled: false`, which also disables overflow recovery). Caps new tool outputs (full text in `~/.cache/pi-ctx/`), elides old tool results in requests only, in steps (cache-stable). `/ctx` breakdown, levels calm|medium|aggressive|auto|off (`ctx.json`). Manual `/compact` still works.
+  - `ctx.ts`: keeps context small next to pi's auto-compaction (`compaction.enabled: true`, reserveTokens 16384). Caps new tool outputs (full text in `~/.cache/pi-ctx/`), elides old tool results in requests only, in steps (cache-stable). `/ctx` breakdown, levels calm|medium|aggressive|auto|off (`ctx.json`). Manual `/compact` still works.
   - `header.ts`: compact startup header (role description, tools/skills, logo, roles); `/header` toggles pi's default.
+  - `quiz.ts`: `quiz` tool, popup multiple choice with an always-focused note field (for dictation). `correct` = graded (hidden until submit), `recommended` = decision; `multi`; option descriptions. Used by teacher (method from github.com/amosblomqvist/learn), default, sysadmin, pi-editor, and `/grill` (grill-me style interview).
 - Model `openrouter/@preset/cheapseek` = deepseek-v4.1-flash-1017; `cost` in `models.json` from OpenRouter's list price.
 - pi docs: `~/.pi/agent/install/releases/<version>/node_modules/@earendil-works/pi-coding-agent/{docs,examples,dist}`. Check APIs there; don't guess. Offline-test an extension with jiti + pi's node (`~/.local/share/pi-node/current/bin/node`).
 - Plan & research: `~/Documents/AI/agent_setup.md` (Don't read unless I tell you). Done: phases 0-2. Open: 3 memory, 4 skills, 5 eval/usage. 

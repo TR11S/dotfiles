@@ -1,6 +1,6 @@
 ---
 description: Sysadmin for this Arch laptop and the home server; changes configs, sets up machines
-tools: read, bash, edit, write, delegate
+tools: read, bash, edit, write, delegate, quiz
 prompt: append
 context: false
 ---

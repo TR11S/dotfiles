@@ -1,5 +1,5 @@
 /**
- * ctx — keep the context small by fixed rules, never by asking the model to summarize.
+ * ctx — keep the context small by fixed rules; pi's auto-compaction (settings.json) only steps in when those fail.
  *
  * 1. Cap on arrival: a tool output longer than the level's cap keeps its head and tail;
  *    the full text goes to ~/.cache/pi-ctx/<session>/<toolCallId>.txt (read: re-read the file instead).
@@ -12,8 +12,9 @@
  * /ctx                          breakdown: categories, largest items, what is elided
  * /ctx calm|medium|aggressive   fixed level · /ctx auto (by size) · /ctx off
  * /ctx prune                    apply the current level now (ignore the step)
- * Level is stored in ~/.config/pi/ctx.json. Pi's auto-compaction is off (settings.json);
- * /compact still works by hand. Token numbers per category are chars/4 estimates.
+ * Level is stored in ~/.config/pi/ctx.json. Pi's auto-compaction is on (settings.json,
+ * reserveTokens 16384) and ctx.ts normally keeps the context far below that. Token numbers
+ * per category are chars/4 estimates.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";

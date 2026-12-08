@@ -3,8 +3,8 @@
  *
  * Frontmatter (all optional):
  *   description  one line; shown in /role and in the delegate tool
- *   tools        exact tool list ("read, bash" or a YAML list); empty = no tools
- *   skills       skill allowlist; empty = none
+ *   tools        exact tool list ("read, bash" or a YAML list); "*" = all; empty = no tools
+ *   skills       skill allowlist; "*" = all; empty = none
  *   prompt       append (default: body is added after SYSTEM.md) | replace (body is the whole prompt)
  *   context      true = include AGENTS.md files found from the cwd
  *   delegate     true = offered as a worker by the delegate tool
@@ -149,7 +149,9 @@ export default function roles(pi: ExtensionAPI) {
 
 	function applyTools(role: Role) {
 		const known = new Set(pi.getAllTools().map((t) => t.name));
-		const next = role.tools.filter((t) => known.has(t));
+		const next = role.tools.includes("*")
+			? pi.getAllTools().filter((t) => t.exposure !== "hidden").map((t) => t.name)
+			: role.tools.filter((t) => known.has(t));
 		const now = pi.getActiveTools();
 		if (next.length !== now.length || next.some((t, i) => now[i] !== t)) pi.setActiveTools(next);
 	}
@@ -202,7 +204,7 @@ export default function roles(pi: ExtensionAPI) {
 		if (!role) return undefined;
 		applyTools(role);
 		const opts: any = event.systemPromptOptions;
-		const keep = opts.skills.filter((s: any) => role.skills.includes(s.name));
+		const keep = opts.skills.filter((s: any) => role.skills.includes("*") || role.skills.includes(s.name));
 		opts.skills.splice(0, opts.skills.length, ...keep);
 		if (!role.context) opts.contextFiles.splice(0, opts.contextFiles.length);
 		const tools = pi.getActiveTools();
